@@ -1,14 +1,90 @@
 <!-- templates/dispositivos/catalogo.html -->
-{% extends "base.html" %}
-{% block title %}Dispositivos | EcoEnergy{% endblock %}
+
+{% extends 'base.html' %}
 
 {% block content %}
-    <h1>Dispositivos</h1>
-    <ul>
-        {% for dispositivo in dispositivos %}
-        <li>{{ dispositivo.nombre }} — {{ dispositivo.estado }}</li>
-        {% empty %}
-        <li>No existen dispositivos disponibles.</li>
-        {% endfor %}
-    </ul>
+<div class="py-3 py-md-4">
+    <div class="rounded-4 p-4 p-md-5 mb-4 text-white position-relative overflow-hidden shadow-sm" style="background: linear-gradient(135deg, #0f7a3f 0%, #1ea75a 45%, #7ed957 100%);">
+        <div class="position-absolute top-0 start-0 w-100 h-100 opacity-25" style="background: radial-gradient(circle at top right, rgba(255,255,255,.45), transparent 38%), radial-gradient(circle at bottom left, rgba(255,255,255,.25), transparent 32%);"></div>
+        <div class="position-relative">
+            <div>
+                <p class="text-uppercase fw-semibold small mb-2 text-white-50">EcoEnergy</p>
+                <h1 class="display-5 fw-bold mb-3">Catálogo de dispositivos</h1>
+                <p class="mb-0 fs-5 text-white-75">Consulta el estado operativo y el consumo energético registrado.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <p class="text-muted text-uppercase small fw-semibold mb-1">Dispositivos</p>
+                            <h2 class="display-6 fw-bold mb-0">{{ total }}</h2>
+                        </div>
+                        <div class="rounded-circle bg-light text-primary d-inline-flex align-items-center justify-content-center fw-bold" style="width: 3rem; height: 3rem;">
+                            T
+                        </div>
+                    </div>
+                    <p class="text-muted mb-0 mt-3">Cantidad total de dispositivos registrados.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <p class="text-muted text-uppercase small fw-semibold mb-1">Activos</p>
+                            <h2 class="display-6 fw-bold mb-0">{{ total_activos }}</h2>
+                        </div>
+                        <div class="rounded-circle bg-light text-success d-inline-flex align-items-center justify-content-center fw-bold" style="width: 3rem; height: 3rem;">
+                            A
+                        </div>
+                    </div>
+                    <p class="text-muted mb-0 mt-3">Dispositivos en estado Activo.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col" class="px-4 py-3">Nombre</th>
+                            <th scope="col" class="px-4 py-3">Estado</th>
+                            <th scope="col" class="px-4 py-3 text-end">Consumo kWh</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for dispositivo in dispositivos %}
+                            <tr>
+                                <td class="px-4 py-3 fw-semibold">{{ dispositivo.nombre }}</td>
+                                <td class="px-4 py-3">
+                                    {% if dispositivo.estado == 'Activo' %}
+                                        <span class="badge text-bg-success">{{ dispositivo.estado }}</span>
+                                    {% else %}
+                                        <span class="badge text-bg-secondary">{{ dispositivo.estado }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="px-4 py-3 text-end">{{ dispositivo.consumo_kwh }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="3" class="px-4 py-5 text-center text-muted">
+                                    No existen dispositivos disponibles.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

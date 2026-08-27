@@ -1,15 +1,35 @@
 <!-- templates/base.html -->
+{% load django_bootstrap5 %}
+
 <!doctype html>
 <html lang="es">
 <head>
     <meta charset="utf-8">
     <title>{% block title %}EcoEnergy{% endblock %}</title>
+    {% bootstrap_css %}
 </head>
-<body>
-    <nav>
-        <a href="{% url 'dispositivos:inicio' %}">Inicio</a>
-        <a href="{% url 'dispositivos:catalogo' %}">Dispositivos</a>
-    </nav>
-    <main>{% block content %}{% endblock %}</main>
+
+<body class="bg-light">
+    <header class="border-bottom bg-white shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container py-2">
+                <a class="navbar-brand fw-bold text-success" href="{% url 'dispositivos:inicio' %}">EcoEnergy</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Alternar navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <div class="navbar-nav ms-auto gap-2">
+                        <a class="nav-link px-3 rounded-3" href="{% url 'dispositivos:inicio' %}">Inicio</a>
+                        <a class="nav-link px-3 rounded-3" href="{% url 'dispositivos:catalogo' %}">Dispositivos</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="container py-4">
+        {% block content %}{% endblock %}
+    </main>
+    {% bootstrap_javascript %}
 </body>
 </html>
+
