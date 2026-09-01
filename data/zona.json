@@ -1,0 +1,17 @@
+[
+    {
+        "id": 1,
+        "nombre": "zona 1",
+        "limite_kwh": 40
+    },
+    {
+        "id": 2,
+        "nombre": "zona 2",
+        "limite_kwh": 30
+    },
+    {
+        "id": 3,
+        "nombre": "zona 3",
+        "limite_kwh": 20
+    }
+]

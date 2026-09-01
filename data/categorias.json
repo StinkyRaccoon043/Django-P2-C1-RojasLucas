@@ -1,0 +1,17 @@
+[
+    {
+        "id": 1,
+        "nombre": "zona 1",
+        "descripcion": "zona de comedor"
+    },
+    {
+        "id": 2,
+        "nombre": "zona 2",
+        "descripcion": "zona de lobby"
+    },
+    {
+        "id": 3,
+        "nombre": "zona 3",
+        "descripcion": "zona de oficinas"
+    }
+]
