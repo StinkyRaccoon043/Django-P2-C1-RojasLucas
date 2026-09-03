@@ -34,7 +34,13 @@
                     <div class="col-md-3">
                         <div class="border rounded-3 p-3 h-100 bg-light">
                             <small class="text-muted">Estado de la zona</small>
-                            <div class="fw-bold fs-5">{{ estado_zona }}</div>
+                            <div class="fw-bold fs-5">
+                                {% if estado_zona == 'ALERTA' %}
+                                    <span class="badge text-bg-danger"><span aria-hidden="true">!</span> ALERTA</span>
+                                {% else %}
+                                    <span class="badge text-bg-success"><span aria-hidden="true">+</span> NORMAL</span>
+                                {% endif %}
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -91,6 +97,12 @@
                                         <td>
                                             {% if dispositivo.estado == 'Activo' %}
                                                 <span class="badge text-bg-success">{{ dispositivo.estado }}</span>
+                                            {% elif dispositivo.estado == 'En mantenimiento' %}
+                                                <span class="badge text-bg-primary">{{ dispositivo.estado }}</span>
+                                            {% elif dispositivo.estado == 'En revisión' %}
+                                                <span class="badge text-bg-warning">{{ dispositivo.estado }}</span>
+                                            {% elif dispositivo.estado == 'Inactivo' %}
+                                                <span class="badge text-bg-secondary">{{ dispositivo.estado }}</span>
                                             {% else %}
                                                 <span class="badge text-bg-secondary">{{ dispositivo.estado }}</span>
                                             {% endif %}
@@ -122,7 +134,14 @@
                             <h2 class="h4 fw-bold mb-3">{{ zona.nombre }}</h2>
                             <p class="text-muted mb-2">Límite: {{ zona.limite_kwh }} kWh</p>
                             <p class="text-muted mb-2">Cantidad de dispositivos: {{ zona.cantidad_dispositivos }}</p>
-                            <p class="text-muted mb-3">Estado: {{ zona.estado }}</p>
+                            <p class="text-muted mb-2">Consumo total: {{ zona.consumo_total }} kWh</p>
+                            <p class="text-muted mb-3">Estado:
+                                {% if zona.estado == 'ALERTA' %}
+                                    <span class="badge text-bg-danger"><span aria-hidden="true">!</span> ALERTA</span>
+                                {% else %}
+                                    <span class="badge text-bg-success"><span aria-hidden="true">+</span> NORMAL</span>
+                                {% endif %}
+                            </p>
                             <a href="{% url 'dispositivos:zona_detalle' zona.id %}" class="btn btn-success">Ver detalle</a>
                         </div>
                     </div>

@@ -1,17 +1,22 @@
 [
     {
         "id": 1,
-        "nombre": "zona 1",
-        "limite_kwh": 40
+        "nombre": "comedor",
+        "limite_kwh": 200
     },
     {
         "id": 2,
-        "nombre": "zona 2",
-        "limite_kwh": 30
+        "nombre": "oficina",
+        "limite_kwh": 100
     },
     {
         "id": 3,
-        "nombre": "zona 3",
-        "limite_kwh": 20
+        "nombre": "lobby",
+        "limite_kwh": 300
+    },
+    {
+        "id": 4,
+        "nombre": "sala",
+        "limite_kwh": 250
     }
 ]

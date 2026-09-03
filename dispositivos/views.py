@@ -1,24 +1,18 @@
 from django.shortcuts import render
-from django.http import HttpResponse
 
 from .services import cargar_categorias, cargar_dispositivos, cargar_zonas
 
 
 def _estado_zona(consumo_total, limite_kwh):
-    if not limite_kwh:
-        return "Sin límite"
-
-    porcentaje = (consumo_total / limite_kwh) * 100
-    if porcentaje >= 100:
-        return "Crítico"
-    if porcentaje >= 70:
-        return "Advertencia"
-    return "Normal"
+    return "ALERTA" if consumo_total > limite_kwh else "NORMAL"
 
 
-def _build_zona_data(zona, categorias):
+def _build_zona_data(zona, categorias, dispositivos=None):
+    if dispositivos is None:
+        dispositivos = cargar_dispositivos()
+
     dispositivos = [
-        item for item in cargar_dispositivos() if item.get("zona_id") == zona.get("id")
+        item for item in dispositivos if item.get("zona_id") == zona.get("id")
     ]
 
     total_consumo = sum(float(item.get("consumo_kwh", 0) or 0) for item in dispositivos)
@@ -41,7 +35,7 @@ def _build_zona_data(zona, categorias):
             {
                 **item,
                 "categoria": categoria,
-                "estado": item.get("estado", "Sin estado"),
+                "estado": item.get("estado") or "no confirmado",
                 "consumo_kwh": float(item.get("consumo_kwh", 0) or 0),
             }
         )
@@ -77,7 +71,7 @@ def catalogo(request):
     dispositivos_normalizados = []
     for item in dispositivos:
         item_normalizado = dict(item)
-        item_normalizado["estado"] = item_normalizado.get("estado", "no confirmado")
+        item_normalizado["estado"] = item_normalizado.get("estado") or "no confirmado"
         dispositivos_normalizados.append(item_normalizado)
 
     activos = sum(
@@ -96,19 +90,28 @@ def catalogo(request):
 def zonas(request):
     zonas = cargar_zonas()
     categorias = cargar_categorias()
-    zonas_con_metricas = [_build_zona_data(zona, categorias) for zona in zonas]
+    dispositivos = cargar_dispositivos()
+    zonas_con_metricas = [
+        _build_zona_data(zona, categorias, dispositivos) for zona in zonas
+    ]
     return render(request, "dispositivos/zonas.html", {"zonas": zonas_con_metricas})
 
 
-def zona_detalle(request, zona_id):
+def _detalle_zona(request, zona_id):
     zonas = cargar_zonas()
-    categoria_por_id = {item.get("id"): item for item in cargar_categorias()}
+    categorias = cargar_categorias()
+    dispositivos = cargar_dispositivos()
     zona = next((item for item in zonas if item.get("id") == zona_id), None)
 
     if zona is None:
-        return HttpResponse("Zona no encontrada", status=404)
+        return render(
+            request,
+            "404.html",
+            {"mensaje": "La zona solicitada no existe."},
+            status=404,
+        )
 
-    zona_datos = _build_zona_data(zona, list(categoria_por_id.values()))
+    zona_datos = _build_zona_data(zona, categorias, dispositivos)
 
     return render(
         request,
@@ -121,31 +124,13 @@ def zona_detalle(request, zona_id):
             "consumo_promedio": zona_datos["consumo_promedio"],
             "porcentaje_limite": zona_datos["porcentaje_limite"],
             "estado_zona": zona_datos["estado"],
-            "categoria_zona": categoria_por_id.get(zona_id, {}).get("nombre", "Sin categoría"),
         },
     )
+
+
+def zona_detalle(request, zona_id):
+    return _detalle_zona(request, zona_id)
 
 
 def dispositivos_zona(request, zona_id):
-    zonas = cargar_zonas()
-    categorias = cargar_categorias()
-    zona = next((item for item in zonas if item.get("id") == zona_id), None)
-
-    if zona is None:
-        return HttpResponse("Zona no encontrada", status=404)
-
-    zona_datos = _build_zona_data(zona, categorias)
-
-    return render(
-        request,
-        "dispositivos/zonas.html",
-        {
-            "zona": zona_datos,
-            "dispositivos": zona_datos["dispositivos"],
-            "total_dispositivos": zona_datos["cantidad_dispositivos"],
-            "consumo_total": zona_datos["consumo_total"],
-            "consumo_promedio": zona_datos["consumo_promedio"],
-            "porcentaje_limite": zona_datos["porcentaje_limite"],
-            "estado_zona": zona_datos["estado"],
-        },
-    )
+    return _detalle_zona(request, zona_id)

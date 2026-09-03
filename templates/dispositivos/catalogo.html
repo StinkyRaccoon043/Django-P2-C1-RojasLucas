@@ -24,9 +24,6 @@
                             <p class="text-muted text-uppercase small fw-semibold mb-1">Dispositivos</p>
                             <h2 class="display-6 fw-bold mb-0">{{ total }}</h2>
                         </div>
-                        <div class="rounded-circle bg-light text-primary d-inline-flex align-items-center justify-content-center fw-bold" style="width: 3rem; height: 3rem;">
-                            T
-                        </div>
                     </div>
                     <p class="text-muted mb-0 mt-3">Cantidad total de dispositivos registrados.</p>
                 </div>
@@ -39,9 +36,6 @@
                         <div>
                             <p class="text-muted text-uppercase small fw-semibold mb-1">Activos</p>
                             <h2 class="display-6 fw-bold mb-0">{{ total_activos }}</h2>
-                        </div>
-                        <div class="rounded-circle bg-light text-success d-inline-flex align-items-center justify-content-center fw-bold" style="width: 3rem; height: 3rem;">
-                            A
                         </div>
                     </div>
                     <p class="text-muted mb-0 mt-3">Dispositivos en estado Activo.</p>
@@ -68,6 +62,12 @@
                                 <td class="px-4 py-3">
                                     {% if dispositivo.estado == 'Activo' %}
                                         <span class="badge text-bg-success">{{ dispositivo.estado }}</span>
+                                    {% elif dispositivo.estado == 'En mantenimiento' %}
+                                        <span class="badge text-bg-primary">{{ dispositivo.estado }}</span>
+                                    {% elif dispositivo.estado == 'En revisión' %}
+                                        <span class="badge text-bg-warning">{{ dispositivo.estado }}</span>
+                                    {% elif dispositivo.estado == 'Inactivo' %}
+                                        <span class="badge text-bg-secondary">{{ dispositivo.estado }}</span>
                                     {% else %}
                                         <span class="badge text-bg-secondary">{{ dispositivo.estado }}</span>
                                     {% endif %}
