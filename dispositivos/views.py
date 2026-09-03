@@ -97,6 +97,52 @@ def zonas(request):
     return render(request, "dispositivos/zonas.html", {"zonas": zonas_con_metricas})
 
 
+def resumen_zonas(request):
+    zonas = cargar_zonas()
+    dispositivos = cargar_dispositivos()
+    resumen = []
+
+    for zona in zonas:
+        dispositivos_zona = [
+            dispositivo
+            for dispositivo in dispositivos
+            if dispositivo.get("zona_id") == zona.get("id")
+        ]
+        consumo_total = sum(
+            float(dispositivo.get("consumo_kwh", 0) or 0)
+            for dispositivo in dispositivos_zona
+        )
+        limite_kwh = float(zona.get("limite_kwh", 0) or 0)
+        resumen.append(
+            {
+                "id": zona.get("id"),
+                "nombre": zona.get("nombre"),
+                "cantidad_dispositivos": len(dispositivos_zona),
+                "consumo_total": round(consumo_total, 2),
+                "limite_kwh": limite_kwh,
+                "estado": (
+                    "LÍMITE SUPERADO"
+                    if consumo_total > limite_kwh
+                    else "DENTRO DEL LÍMITE"
+                ),
+            }
+        )
+
+    contexto = {
+        "resumen_zonas": resumen,
+        "total_zonas": len(zonas),
+        "total_dispositivos": len(dispositivos),
+        "consumo_total_general": round(
+            sum(
+                float(dispositivo.get("consumo_kwh", 0) or 0)
+                for dispositivo in dispositivos
+            ),
+            2,
+        ),
+    }
+    return render(request, "dispositivos/resumen.html", contexto)
+
+
 def _detalle_zona(request, zona_id):
     zonas = cargar_zonas()
     categorias = cargar_categorias()

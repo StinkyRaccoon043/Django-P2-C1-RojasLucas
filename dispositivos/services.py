@@ -31,3 +31,12 @@ def cargar_categorias():
     if not isinstance(datos, list):
         raise ValueError("Se esperaba una lista de categorías")
     return datos
+
+def cargar_resumen():
+    ruta = settings.BASE_DIR / "data" / "zona.json"
+
+    with ruta.open(encoding="utf-8") as archivo:
+        datos = json.load(archivo)
+    if not isinstance(datos, list):
+        raise ValueError("Se esperaba un resumen de zonas")
+    return datos

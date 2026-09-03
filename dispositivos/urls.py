@@ -14,4 +14,5 @@ urlpatterns = [
         name="por_zona",
     ),
     path("dispositivos/", views.catalogo, name="catalogo"),
+    path("resumen-zonas/", views.resumen_zonas, name="resumen_zonas"),
 ]

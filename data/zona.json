@@ -7,16 +7,11 @@
     {
         "id": 2,
         "nombre": "oficina",
-        "limite_kwh": 100
+        "limite_kwh": 50
     },
     {
         "id": 3,
         "nombre": "lobby",
         "limite_kwh": 300
-    },
-    {
-        "id": 4,
-        "nombre": "sala",
-        "limite_kwh": 250
     }
 ]

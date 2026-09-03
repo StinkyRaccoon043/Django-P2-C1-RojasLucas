@@ -77,6 +77,7 @@ Zonas (/zonas/): Lista todas las zonas con límite, dispositivos, consumo y esta
 Detalle de zona (/zonas/<id>/): Muestra la información y dispositivos de una zona específica.
 Dispositivos por zona (/zonas/<id>/dispositivos/): Muestra los dispositivos asociados a una zona.
 Catálogo (/dispositivos/): Muestra todos los dispositivos, sus estados y consumo.
+Resumen por zona (/resumen-zonas/): Compara el consumo, límite y estado de todas las zonas.
 
 ---
 
